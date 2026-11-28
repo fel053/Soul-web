@@ -4,6 +4,7 @@
 @import '@fontsource-variable/newsreader/wght-italic.css';
 @import './tokens.css';
 @import './botones.css';
+@import './transiciones.css';
 
 *,
 *::before,

@@ -2,19 +2,22 @@
 // La ventana: un marco (bisel) con una cámara, y adentro la pantalla donde se lee.
 // La luz al lado del lente admite que el sitio está mirando (como la de una webcam).
 // En el pase 4 esa luz será el botón para apagar efectos: luz apagada, nadie mira.
+import { cambioDeImagen, marcoQuieto } from '../lib/transiciones';
 interface Props {
   etiqueta?: string;
 }
 const { etiqueta } = Astro.props;
 ---
 
-<div class="marco">
+<div class="marco" transition:name="marco" transition:animate={marcoQuieto}>
   <div class="barra">
     <span class="camara" aria-hidden="true"><span class="lente"></span><span class="luz"></span></span>
-    {etiqueta && <span class="etiqueta">{etiqueta}</span>}
+    {etiqueta && <span class="etiqueta" transition:name="etiqueta">{etiqueta}</span>}
   </div>
   <div class="pantalla">
-    <slot />
+    <div transition:name="contenido" transition:animate={cambioDeImagen}>
+      <slot />
+    </div>
   </div>
 </div>
 

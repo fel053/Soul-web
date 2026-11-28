@@ -1,11 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
+import { cambioDeImagen, marcoQuieto } from '../lib/transiciones';
 ---
 
 <Base titulo="404 · SOUL" contador="sin revelar">
-  <div class="marco">
+  <div class="marco" transition:name="marco" transition:animate={marcoQuieto}>
     <div class="pantalla velada">
-      <p class="cartel">
+      <p class="cartel" transition:name="contenido" transition:animate={cambioDeImagen}>
         <strong>404</strong>
         Esta foto nunca se sacó. Lo que ves es película sin revelar.
         <a class="boton-secundario atras" href="/"><span class="flecha" aria-hidden="true">←</span><span>volver</span></a>

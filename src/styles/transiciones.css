@@ -1,0 +1,12 @@
+/* Keyframes del pase 2. Solo transform y opacity. */
+@keyframes pantalla-salir-arriba { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes pantalla-salir-abajo  { to { opacity: 0; transform: translateY(6px); } }
+@keyframes pantalla-entrar-abajo  { from { opacity: 0; transform: translateY(10px); } }
+@keyframes pantalla-entrar-arriba { from { opacity: 0; transform: translateY(-10px); } }
+@keyframes quieto { from { opacity: 1; } to { opacity: 1; } }
+
+/* La geometría del marco y del número de negativo usa la misma curva del sitio. */
+::view-transition-group(marco),
+::view-transition-group(*) {
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
