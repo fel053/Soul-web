@@ -16,8 +16,8 @@ const [ultimo] = await postsOrdenados();
         </Negativo>
         <p class="extracto">{ultimo.data.excerpt}</p>
         <p class="acciones">
-          <a class="enlace" href={`/posts/${ultimo.id}/`}>leer</a>
-          <a class="enlace" href="/archivo/">archivo</a>
+          <a class="boton" href={`/posts/${ultimo.id}/`}>leer</a>
+          <a class="boton-secundario" href="/archivo/"><span>archivo</span><span class="flecha" aria-hidden="true">→</span></a>
         </p>
       </article>
     ) : (
@@ -39,12 +39,9 @@ const [ultimo] = await postsOrdenados();
   }
   .acciones {
     display: flex;
-    gap: var(--e4);
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e3);
     margin: 0;
-    font-size: var(--meta);
-  }
-  .enlace {
-    color: var(--acento-texto);
-    text-underline-offset: 0.3em;
   }
 </style>

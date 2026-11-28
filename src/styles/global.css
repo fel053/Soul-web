@@ -3,6 +3,7 @@
 @import '@fontsource-variable/newsreader/wght.css';
 @import '@fontsource-variable/newsreader/wght-italic.css';
 @import './tokens.css';
+@import './botones.css';
 
 *,
 *::before,
