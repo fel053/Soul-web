@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base titulo="404 · SOUL" profundidad={1}>
+  <div class="marco">
+    <div class="pantalla vacio">
+      <p class="cartel">
+        <strong>404</strong>
+        Aquí no hay nada. Lo que ves es el fondo: preferimos mostrarlo antes que inventar una página.
+        <a href="/">volver</a>
+      </p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .marco {
+    width: min(100% - 2 * var(--e3), var(--lectura) + 2 * var(--e5));
+    margin-inline: auto;
+    background: var(--marco);
+    border: var(--borde);
+    border-radius: var(--radio);
+    padding: var(--e2);
+  }
+  .pantalla {
+    min-height: 50dvh;
+    display: grid;
+    place-items: center;
+    border: var(--borde);
+    border-radius: calc(var(--radio) - 8px);
+    padding: var(--e4);
+  }
+  .cartel {
+    max-width: 30ch;
+    margin: 0;
+    padding: var(--e3);
+    background: var(--pantalla);
+    border: var(--borde);
+    border-radius: 10px;
+    color: var(--tinta);
+    font-size: var(--meta);
+    line-height: 1.6;
+    display: grid;
+    gap: var(--e2);
+  }
+  .cartel strong {
+    font-size: 1.5rem;
+  }
+  .cartel a {
+    color: var(--acento-texto);
+  }
+</style>

@@ -1,0 +1,65 @@
+/*
+  REFERENCIAS ARTÍSTICAS:
+  Nonsense Laboratory (Allison Parrish) — monoespaciada, cajas de borde grueso, botones-ojo.
+  mirrrroring.net — cielo de estrellas, retículas de mira, simetría.
+  livewithout.me — el cuadriculado de transparencia como material, la ventana dentro de la ventana.
+
+  Tokens del sistema. Todo lo demás sale de aquí.
+  Contrastes medidos con la fórmula WCAG 2.x (no estimados):
+    tinta / pantalla          14.69:1
+    tinta / marco             13.27:1
+    acento-texto / pantalla    5.42:1
+    acento-texto / marco       4.90:1
+    tenue / pantalla           5.57:1
+    acento / cielo             5.33:1
+    polvo / cielo              7.11:1
+*/
+:root {
+  /* Color */
+  --cielo: #0f1218;
+  --marco: #e6e4de;       /* el bisel de la ventana */
+  --pantalla: #f1efea;    /* donde se lee */
+  --tinta: #1b1d21;
+  --tenue: #5c5f66;       /* metadatos sobre claro */
+  --acento: #0095b6;      /* Bondi. Solo sobre el cielo o como relleno, nunca texto sobre claro */
+  --acento-texto: #006a80;/* acento para texto y links sobre claro */
+  --polvo: #9aa0a8;       /* texto secundario sobre el cielo */
+  --estrella: #8a8f98;
+
+  /* Tipografía */
+  --mono: 'Space Mono', ui-monospace, monospace;
+  --serif: 'Newsreader Variable', Georgia, serif;
+  --texto: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);
+  --interlinea: 1.62;
+  --meta: 0.8125rem;
+
+  /* Espacio */
+  --e1: 0.25rem;
+  --e2: 0.5rem;
+  --e3: 1rem;
+  --e4: 1.5rem;
+  --e5: 2.5rem;
+  --e6: 4rem;
+
+  /* Superficies */
+  --borde: 2px solid var(--tinta);
+  --radio: 18px;
+  --radio-chico: 999px;
+  --lectura: 64ch;
+
+  /* Movimiento: definido ahora, usado desde el pase 1 */
+  --curva: cubic-bezier(0.16, 1, 0.3, 1);
+  --micro: 0.2s;
+  --meso: 0.5s;
+  --macro: 1s;
+  --escalon: 0.08s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --micro: 0s;
+    --meso: 0s;
+    --macro: 0s;
+    --escalon: 0s;
+  }
+}

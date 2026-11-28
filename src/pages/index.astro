@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import Ventana from '../components/Ventana.astro';
+import Negativo from '../components/Negativo.astro';
+import { postsOrdenados } from '../lib/posts';
+
+const [ultimo] = await postsOrdenados();
+---
+
+<Base titulo="SOUL" profundidad={1}>
+  <Ventana etiqueta="último">
+    {ultimo ? (
+      <article>
+        <Negativo numero={ultimo.data.number} fecha={ultimo.data.date} titulo={ultimo.data.title} nivel="h1">
+          <a slot="titulo" href={`/posts/${ultimo.id}/`}>{ultimo.data.title}</a>
+        </Negativo>
+        <p class="extracto">{ultimo.data.excerpt}</p>
+        <p class="acciones">
+          <a class="enlace" href={`/posts/${ultimo.id}/`}>leer</a>
+          <a class="enlace" href="/archivo/">archivo</a>
+        </p>
+      </article>
+    ) : (
+      <p class="extracto">Todavía no hay negativos revelados.</p>
+    )}
+  </Ventana>
+</Base>
+
+<style>
+  article {
+    max-width: var(--lectura);
+    margin-inline: auto;
+  }
+  .extracto {
+    font-family: var(--serif);
+    font-size: var(--texto);
+    line-height: var(--interlinea);
+    margin: 0 0 var(--e4);
+  }
+  .acciones {
+    display: flex;
+    gap: var(--e4);
+    margin: 0;
+    font-size: var(--meta);
+  }
+  .enlace {
+    color: var(--acento-texto);
+    text-underline-offset: 0.3em;
+  }
+</style>

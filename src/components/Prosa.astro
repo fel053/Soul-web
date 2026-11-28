@@ -1,0 +1,57 @@
+---
+// Tipografía del cuerpo del post. Aquí nada se anima, nunca.
+---
+
+<div class="prosa"><slot /></div>
+
+<style>
+  .prosa {
+    font-family: var(--serif);
+    font-size: var(--texto);
+    line-height: var(--interlinea);
+    max-width: var(--lectura);
+    margin-inline: auto;
+    hyphens: auto;
+  }
+  .prosa :global(p) {
+    margin: 0 0 1.1em;
+  }
+  .prosa :global(h2),
+  .prosa :global(h3) {
+    font-family: var(--mono);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+    margin: 2.2em 0 0.8em;
+  }
+  .prosa :global(a) {
+    color: var(--acento-texto);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+  }
+  .prosa :global(blockquote) {
+    margin: 1.6em 0;
+    padding-left: 1.1em;
+    border-left: 2px solid var(--tinta);
+    font-style: italic;
+  }
+  .prosa :global(ul),
+  .prosa :global(ol) {
+    padding-left: 1.2em;
+    margin: 0 0 1.1em;
+  }
+  .prosa :global(li + li) {
+    margin-top: 0.3em;
+  }
+  .prosa :global(code) {
+    font-family: var(--mono);
+    font-size: 0.85em;
+  }
+  .prosa :global(img) {
+    max-width: 100%;
+    height: auto;
+    border: var(--borde);
+    border-radius: 6px;
+  }
+</style>

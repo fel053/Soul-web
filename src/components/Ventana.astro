@@ -1,0 +1,70 @@
+---
+// La ventana: un marco (bisel) con un ojo, y adentro la pantalla donde se lee.
+// Es lo único quieto del universo. En el pase 4 el ojo será el botón para apagar efectos.
+interface Props {
+  etiqueta?: string;
+}
+const { etiqueta } = Astro.props;
+---
+
+<div class="marco">
+  <div class="barra">
+    <span class="ojo" aria-hidden="true"></span>
+    {etiqueta && <span class="etiqueta">{etiqueta}</span>}
+  </div>
+  <div class="pantalla">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .marco {
+    width: min(100% - 2 * var(--e3), var(--lectura) + 2 * var(--e5));
+    margin-inline: auto;
+    background: var(--marco);
+    border: var(--borde);
+    border-radius: var(--radio);
+    padding: var(--e2) var(--e2) var(--e2);
+  }
+  .barra {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--e2);
+    min-height: 2rem;
+    position: relative;
+  }
+  .ojo {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 4px solid var(--acento);
+    background: radial-gradient(circle, var(--tinta) 0 3px, var(--marco) 3.5px);
+  }
+  .etiqueta {
+    position: absolute;
+    right: var(--e2);
+    font-size: var(--meta);
+    color: var(--tenue);
+  }
+  .pantalla {
+    background-color: var(--pantalla);
+    background-image: repeating-linear-gradient(
+      135deg,
+      transparent 0 7px,
+      rgb(27 29 33 / 0.035) 7px 8px
+    );
+    border: var(--borde);
+    border-radius: calc(var(--radio) - 8px);
+    color: var(--tinta);
+    padding: var(--e5) clamp(var(--e3), 5vw, var(--e5));
+  }
+  @media (max-width: 40rem) {
+    .marco {
+      border-radius: calc(var(--radio) - 4px);
+    }
+    .pantalla {
+      padding: var(--e4) var(--e3);
+    }
+  }
+</style>

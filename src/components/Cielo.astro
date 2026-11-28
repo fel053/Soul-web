@@ -1,0 +1,64 @@
+---
+// Cielo estático. Se genera al compilar con una semilla fija:
+// cero JS en el navegador y el mismo cielo en cada página.
+// Las estrellas con data-flash son las candidatas a paparazzi (pase 4).
+
+function semilla(n: number) {
+  return () => {
+    n = (n * 16807) % 2147483647;
+    return (n - 1) / 2147483646;
+  };
+}
+const azar = semilla(53);
+
+const estrellas = Array.from({ length: 70 }, (_, i) => ({
+  x: +(azar() * 1000).toFixed(1),
+  y: +(azar() * 1000).toFixed(1),
+  r: +(0.6 + azar() * 1.1).toFixed(2),
+  o: +(0.25 + azar() * 0.5).toFixed(2),
+  flash: i % 9 === 0,
+}));
+
+const miras = [
+  { x: 120, y: 210 },
+  { x: 880, y: 160 },
+  { x: 70, y: 820 },
+  { x: 930, y: 760 },
+];
+---
+
+<svg
+  class="cielo"
+  viewBox="0 0 1000 1000"
+  preserveAspectRatio="xMidYMid slice"
+  aria-hidden="true"
+  focusable="false"
+>
+  {estrellas.map((e) => (
+    <circle cx={e.x} cy={e.y} r={e.r} opacity={e.o} data-flash={e.flash ? '' : undefined} />
+  ))}
+  {miras.map((m) => (
+    <g class="mira" transform={`translate(${m.x} ${m.y})`}>
+      <circle r="7" />
+      <path d="M-11 0h7M4 0h7M0 -11v7M0 4v7" />
+    </g>
+  ))}
+</svg>
+
+<style>
+  .cielo {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    fill: var(--estrella);
+  }
+  .mira {
+    fill: none;
+    stroke: var(--estrella);
+    stroke-width: 0.8;
+    opacity: 0.22;
+  }
+</style>

@@ -1,0 +1,54 @@
+---
+// Encabezado de un post: número de negativo, fecha y título.
+interface Props {
+  numero: number;
+  fecha: Date;
+  titulo: string;
+  nivel?: 'h1' | 'h2';
+}
+const { numero, fecha, titulo, nivel = 'h1' } = Astro.props;
+const Titulo = nivel;
+const n = String(numero).padStart(3, '0');
+const dia = fecha.toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+
+<header class="negativo">
+  <p class="meta">
+    <span>negativo #{n}</span>
+    <time datetime={fecha.toISOString().slice(0, 10)}>{dia}</time>
+  </p>
+  <Titulo class="titulo"><slot name="titulo">{titulo}</slot></Titulo>
+</header>
+
+<style>
+  .negativo {
+    max-width: var(--lectura);
+    margin: 0 auto var(--e4);
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 var(--e3);
+    margin: 0 0 var(--e2);
+    font-family: var(--mono);
+    font-size: var(--meta);
+    color: var(--tenue);
+  }
+  .meta > * {
+    white-space: nowrap;
+  }
+  .titulo {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .titulo :global(a) {
+    color: inherit;
+    text-decoration: none;
+  }
+</style>
