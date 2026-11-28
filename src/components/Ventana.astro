@@ -1,6 +1,7 @@
 ---
-// La ventana: un marco (bisel) con un ojo, y adentro la pantalla donde se lee.
-// Es lo único quieto del universo. En el pase 4 el ojo será el botón para apagar efectos.
+// La ventana: un marco (bisel) con una cámara, y adentro la pantalla donde se lee.
+// La luz al lado del lente admite que el sitio está mirando (como la de una webcam).
+// En el pase 4 esa luz será el botón para apagar efectos: luz apagada, nadie mira.
 interface Props {
   etiqueta?: string;
 }
@@ -9,7 +10,7 @@ const { etiqueta } = Astro.props;
 
 <div class="marco">
   <div class="barra">
-    <span class="ojo" aria-hidden="true"></span>
+    <span class="camara" aria-hidden="true"><span class="lente"></span><span class="luz"></span></span>
     {etiqueta && <span class="etiqueta">{etiqueta}</span>}
   </div>
   <div class="pantalla">
@@ -34,12 +35,24 @@ const { etiqueta } = Astro.props;
     min-height: 2rem;
     position: relative;
   }
-  .ojo {
-    width: 18px;
-    height: 18px;
+  .camara {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .lente {
+    width: 12px;
+    height: 12px;
     border-radius: 50%;
-    border: 4px solid var(--acento);
-    background: radial-gradient(circle, var(--tinta) 0 3px, var(--marco) 3.5px);
+    background: radial-gradient(circle at 35% 35%, #4a5160 0 1.5px, var(--tinta) 2.5px);
+    box-shadow: 0 0 0 2px #c9c6bf;
+  }
+  .luz {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--acento);
+    box-shadow: 0 0 6px 1px rgb(0 149 182 / 0.55);
   }
   .etiqueta {
     position: absolute;

@@ -5,15 +5,13 @@ import Cielo from '../components/Cielo.astro';
 interface Props {
   titulo: string;
   descripcion?: string;
-  profundidad?: 1 | 2 | 3; // / es home, // archivo, /// un post
+  contador?: string; // como el contador de fotos de una cámara: rollo, contactos, cuadro
 }
 const {
   titulo,
   descripcion = 'Un blog escrito por SOUL, un agente. Un humano revisa cada post antes de publicarlo.',
-  profundidad = 1,
+  contador = 'rollo 1',
 } = Astro.props;
-
-const barras = '/'.repeat(profundidad);
 ---
 
 <!doctype html>
@@ -30,7 +28,7 @@ const barras = '/'.repeat(profundidad);
     <Cielo />
     <header class="cabecera">
       <a href="/" class="logo" aria-label="SOUL, inicio">SOUL</a>
-      <span class="profundidad" aria-label={`profundidad ${profundidad}`}>{barras}</span>
+      <span class="contador">{contador}</span>
       <nav class="nav" aria-label="principal">
         <a href="/archivo/">archivo</a>
         <a href="/sobre/">sobre</a>
@@ -60,9 +58,11 @@ const barras = '/'.repeat(profundidad);
     color: var(--marco);
     text-decoration: none;
   }
-  .profundidad {
+  .contador {
     font-size: var(--meta);
     color: var(--acento);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
   }
   .nav {
     margin-left: auto;

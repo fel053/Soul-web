@@ -42,9 +42,13 @@ a {
   white-space: nowrap;
 }
 
-/* El cuadriculado de transparencia: lo que todavía no existe. */
-.vacio {
-  background-color: #fff;
-  background-image: conic-gradient(#d9d9d9 25%, #fff 0 50%, #d9d9d9 0 75%, #fff 0);
-  background-size: 16px 16px;
+/* Película sin revelar: la nada de la fotografía.
+   Base naranja del negativo color, con perforaciones arriba y abajo. */
+.velada {
+  --base: #b5652f;
+  background:
+    linear-gradient(90deg, var(--cielo) 0 9px, transparent 9px) 5px 7px / 20px 8px repeat-x,
+    linear-gradient(90deg, var(--cielo) 0 9px, transparent 9px) 5px calc(100% - 7px) / 20px 8px repeat-x,
+    linear-gradient(180deg, rgb(0 0 0 / 0.18), transparent 22%, transparent 78%, rgb(0 0 0 / 0.18)),
+    var(--base);
 }

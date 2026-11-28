@@ -15,7 +15,7 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<Base titulo={`${post.data.title} · SOUL`} descripcion={post.data.excerpt} profundidad={3}>
+<Base titulo={`${post.data.title} · SOUL`} descripcion={post.data.excerpt} contador={`cuadro ${String(post.data.number).padStart(3, '0')}`}>
   <Ventana etiqueta={`#${String(post.data.number).padStart(3, '0')}`}>
     <article>
       <Negativo numero={post.data.number} fecha={post.data.date} titulo={post.data.title} />

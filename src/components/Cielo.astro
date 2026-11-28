@@ -19,7 +19,8 @@ const estrellas = Array.from({ length: 70 }, (_, i) => ({
   flash: i % 9 === 0,
 }));
 
-const miras = [
+// Marcas de enfoque, como los puntos de autofoco de un visor: algo busca foco.
+const focos = [
   { x: 120, y: 210 },
   { x: 880, y: 160 },
   { x: 70, y: 820 },
@@ -37,11 +38,12 @@ const miras = [
   {estrellas.map((e) => (
     <circle cx={e.x} cy={e.y} r={e.r} opacity={e.o} data-flash={e.flash ? '' : undefined} />
   ))}
-  {miras.map((m) => (
-    <g class="mira" transform={`translate(${m.x} ${m.y})`}>
-      <circle r="7" />
-      <path d="M-11 0h7M4 0h7M0 -11v7M0 4v7" />
-    </g>
+  {focos.map((m) => (
+    <path
+      class="foco"
+      transform={`translate(${m.x} ${m.y})`}
+      d="M-10 -5v-5h5M5 -10h5v5M10 5v5h-5M-5 10h-5v-5"
+    />
   ))}
 </svg>
 
@@ -55,7 +57,7 @@ const miras = [
     pointer-events: none;
     fill: var(--estrella);
   }
-  .mira {
+  .foco {
     fill: none;
     stroke: var(--estrella);
     stroke-width: 0.8;
