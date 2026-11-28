@@ -1,0 +1,188 @@
+/*
+  Pase 1 — la familia de botones.
+  Todos comparten la curva (--curva). Lo que cambia según el rol es la
+  amplitud, la duración y la dirección. Parientes, no gemelos.
+
+  .boton            principal: se echa un poco atrás (anticipación) y sale
+                    hacia arriba-izquierda, dejando ver su sombra de acento.
+  .boton-secundario solo se desplaza hacia donde lleva.
+  .enlace           su subrayado se borra hacia la derecha y se vuelve a
+                    dibujar desde la izquierda.
+
+  Reglas: solo transform y opacity. El hover existe solo con mouse
+  (hover: hover); en pantallas táctiles la respuesta es al tocar (:active).
+  Con prefers-reduced-motion las duraciones valen 0 (ver tokens.css).
+  El cuerpo del post no usa nada de esto: ahí los links no se animan.
+*/
+
+/* ---------- Principal ---------- */
+.boton {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+  padding: 0.55em 1.15em;
+  font-family: var(--mono);
+  font-size: var(--meta);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--pantalla);
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: var(--radio-chico);
+  text-decoration: none;
+  cursor: pointer;
+}
+/* Dos capas propias: la cara (::after) y la sombra (::before) detrás.
+   Así todo se mueve con transform y nada con box-shadow. */
+.boton::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--tinta);
+  border: var(--borde);
+}
+.boton::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  z-index: -2;
+  border-radius: inherit;
+  background: var(--acento);
+  border: var(--borde);
+  opacity: 0;
+  transition:
+    transform var(--meso) var(--curva),
+    opacity var(--micro) var(--curva);
+}
+
+@keyframes boton-salir {
+  0%   { transform: translate(0, 0); }
+  28%  { transform: translate(1px, 1px); }      /* anticipación: se echa atrás */
+  100% { transform: translate(-3px, -3px); }
+}
+@keyframes boton-sombra {
+  0%   { transform: translate(0, 0); }
+  28%  { transform: translate(-1px, -1px); }
+  100% { transform: translate(3px, 3px); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .boton:hover {
+    animation: boton-salir var(--meso) var(--curva) forwards;
+  }
+  .boton:hover::before {
+    opacity: 1;
+    animation: boton-sombra var(--meso) var(--curva) forwards;
+  }
+}
+.boton:focus-visible {
+  animation: boton-salir var(--meso) var(--curva) forwards;
+}
+.boton:focus-visible::before {
+  opacity: 1;
+  animation: boton-sombra var(--meso) var(--curva) forwards;
+}
+/* Al apretar, el botón se hunde sobre su sombra. */
+.boton:active {
+  animation: none;
+  transform: translate(1px, 1px);
+  transition: transform var(--micro) var(--curva);
+}
+.boton:active::before {
+  animation: none;
+  opacity: 1;
+  transform: translate(-1px, -1px);
+}
+
+/* ---------- Secundario ---------- */
+.boton-secundario {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.55em 1.05em;
+  font-family: var(--mono);
+  font-size: var(--meta);
+  color: var(--tinta);
+  background: transparent;
+  border: var(--borde);
+  border-radius: var(--radio-chico);
+  text-decoration: none;
+  cursor: pointer;
+}
+.boton-secundario .flecha {
+  display: inline-block;
+  transition: transform var(--meso) var(--curva);
+}
+.boton-secundario > span:first-child {
+  display: inline-block;
+  transition: transform var(--meso) var(--curva);
+}
+@media (hover: hover) and (pointer: fine) {
+  .boton-secundario:hover > span:first-child {
+    transform: translateX(2px);
+  }
+  .boton-secundario:hover .flecha {
+    transform: translateX(5px); /* la flecha va más lejos que el texto */
+  }
+}
+.boton-secundario:focus-visible > span:first-child {
+  transform: translateX(2px);
+}
+.boton-secundario:focus-visible .flecha {
+  transform: translateX(5px);
+}
+.boton-secundario:active .flecha {
+  transform: translateX(8px);
+  transition-duration: var(--micro);
+}
+
+/* Hacia atrás: la misma familia, en la otra dirección. */
+@media (hover: hover) and (pointer: fine) {
+  .boton-secundario.atras:hover > span:first-child { transform: translateX(-5px); }
+  .boton-secundario.atras:hover > span:last-child { transform: translateX(-2px); }
+}
+.boton-secundario.atras:focus-visible > span:first-child { transform: translateX(-5px); }
+.boton-secundario.atras:active > span:first-child { transform: translateX(-8px); }
+.boton-secundario.atras > span:last-child {
+  display: inline-block;
+  transition: transform var(--meso) var(--curva);
+}
+
+/* ---------- Enlace ---------- */
+.enlace {
+  position: relative;
+  color: inherit;
+  text-decoration: none;
+  padding-bottom: 2px;
+}
+.enlace::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left;
+}
+@keyframes enlace-redibujar {
+  0%   { transform: scaleX(1); transform-origin: right; }
+  45%  { transform: scaleX(0); transform-origin: right; }
+  46%  { transform: scaleX(0); transform-origin: left; }
+  100% { transform: scaleX(1); transform-origin: left; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .enlace:hover::after {
+    animation: enlace-redibujar var(--meso) var(--curva);
+  }
+}
+.enlace:focus-visible::after {
+  animation: enlace-redibujar var(--meso) var(--curva);
+}
+.enlace:active {
+  opacity: 0.7;
+}

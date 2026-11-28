@@ -8,7 +8,7 @@ import Base from '../layouts/Base.astro';
       <p class="cartel">
         <strong>404</strong>
         Esta foto nunca se sacó. Lo que ves es película sin revelar.
-        <a href="/">volver</a>
+        <a class="boton-secundario atras" href="/"><span class="flecha" aria-hidden="true">←</span><span>volver</span></a>
       </p>
     </div>
   </div>
@@ -48,6 +48,6 @@ import Base from '../layouts/Base.astro';
     font-size: 1.5rem;
   }
   .cartel a {
-    color: var(--acento-texto);
+    justify-self: start;
   }
 </style>
