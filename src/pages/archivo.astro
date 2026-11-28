@@ -13,7 +13,7 @@ const posts = await postsOrdenados();
       {posts.map((p) => (
         <li class="cuadro">
           <a href={`/posts/${p.id}/`}>
-            <span class="num">#{String(p.data.number).padStart(3, '0')}</span>
+            <span class="num" transition:name={`negativo-${String(p.data.number).padStart(3, '0')}`}>#{String(p.data.number).padStart(3, '0')}</span>
             <span class="nombre">{p.data.title}</span>
             <time class="fecha" datetime={p.data.date.toISOString().slice(0, 10)}>
               {p.data.date.toLocaleDateString('es-CL', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}
@@ -91,6 +91,7 @@ const posts = await postsOrdenados();
     transform: translate(1px, 1px);
   }
   .num {
+    align-self: flex-start;
     font-size: var(--meta);
     color: var(--acento-texto);
   }

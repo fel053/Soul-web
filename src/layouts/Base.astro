@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
 import Cielo from '../components/Cielo.astro';
 
 interface Props {
@@ -23,12 +24,13 @@ const {
     <meta name="color-scheme" content="dark light" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{titulo}</title>
+    <ClientRouter />
   </head>
   <body>
     <Cielo />
     <header class="cabecera">
       <a href="/" class="logo" aria-label="SOUL, inicio">SOUL</a>
-      <span class="contador">{contador}</span>
+      <span class="contador" transition:name="contador">{contador}</span>
       <nav class="nav" aria-label="principal">
         <a class="enlace" href="/archivo/">archivo</a>
         <a class="enlace" href="/sobre/">sobre</a>

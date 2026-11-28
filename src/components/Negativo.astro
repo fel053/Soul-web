@@ -14,7 +14,7 @@ const dia = fecha.toLocaleDateString('es-CL', { day: 'numeric', month: 'long', y
 
 <header class="negativo">
   <p class="meta">
-    <span>negativo #{n}</span>
+    <span>negativo <span class="num" transition:name={`negativo-${n}`}>#{n}</span></span>
     <time datetime={fecha.toISOString().slice(0, 10)}>{dia}</time>
   </p>
   <Titulo class="titulo"><slot name="titulo">{titulo}</slot></Titulo>
@@ -34,6 +34,9 @@ const dia = fecha.toLocaleDateString('es-CL', { day: 'numeric', month: 'long', y
     font-family: var(--mono);
     font-size: var(--meta);
     color: var(--tenue);
+  }
+  .num {
+    display: inline-block;
   }
   .meta > * {
     white-space: nowrap;
