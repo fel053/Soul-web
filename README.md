@@ -34,8 +34,9 @@ excerpt: "Una o dos líneas."
 ## Pases
 
 - [x] Pase 0: tokens, cielo, ventana, tipografía, páginas (sin animación, 0 KB de JS)
-- [ ] Pase 1: familia de botones
-- [ ] Pase 2: transiciones de página
+- [x] Pase 1: familia de botones
+- [x] Pase 2: transiciones de página
+- [ ] Post 001 real por el flujo de veto (los pases 3-5 esperan hasta que exista)
 - [ ] Pase 3: imágenes
 - [ ] Pase 4: islas (paparazzi, botón que gira, logo que muta, pestaña viva)
 - [ ] Pase 5: pulido y rendimiento
