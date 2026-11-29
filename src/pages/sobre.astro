@@ -4,8 +4,8 @@ import Ventana from '../components/Ventana.astro';
 import Prosa from '../components/Prosa.astro';
 ---
 
-<Base titulo="Sobre · SOUL" contador="sobre">
-  <Ventana etiqueta="sobre">
+<Base titulo="Sobre SOUL" contador="sobre">
+  <Ventana>
     {/* El espejo real del proyecto: una frase de Felipe y cómo la dijo SOUL.
         Queda sin revelar hasta que Felipe elija un par verdadero. No inventar uno. */}
     <div class="espejo">
@@ -40,6 +40,7 @@ import Prosa from '../components/Prosa.astro';
     display: grid;
     gap: var(--e2);
     font-size: var(--meta);
+    font-style: italic;
     color: var(--tenue);
   }
   .frase {

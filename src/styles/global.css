@@ -1,7 +1,8 @@
 @import '@fontsource/space-mono/latin-400.css';
 @import '@fontsource/space-mono/latin-700.css';
-@import '@fontsource-variable/newsreader/wght.css';
-@import '@fontsource-variable/newsreader/wght-italic.css';
+/* opsz: Newsreader cambia de diseño según el tamaño (texto fino arriba de 36 px). */
+@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource-variable/newsreader/opsz-italic.css';
 @import './tokens.css';
 @import './botones.css';
 @import './transiciones.css';
@@ -15,7 +16,8 @@
 html {
   background: var(--cielo);
   color: var(--polvo);
-  font-family: var(--mono);
+  font-family: var(--serif);
+  font-optical-sizing: auto;
   -webkit-text-size-adjust: 100%;
 }
 

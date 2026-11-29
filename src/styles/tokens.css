@@ -5,22 +5,29 @@
   livewithout.me — mostrar la nada como material → película sin revelar.
 
   Tokens del sistema. Todo lo demás sale de aquí.
-  Contrastes medidos con la fórmula WCAG 2.x (no estimados):
-    tinta / pantalla          14.69:1
-    tinta / marco             13.27:1
-    acento-texto / pantalla    5.42:1
-    acento-texto / marco       4.90:1
-    tenue / pantalla           5.57:1
-    acento / cielo             5.33:1
-    polvo / cielo              7.11:1
+  Contrastes medidos con la fórmula WCAG 2.x (no estimados, 29 nov):
+    tinta / pantalla          15.28:1
+    tinta / marco             13.01:1
+    acento-texto / pantalla    5.64:1
+    acento-texto / marco       4.80:1
+    tenue / pantalla           6.20:1
+    tenue / marco              5.27:1
+    acento / cielo             5.97:1
+    polvo / cielo              7.97:1
+
+  Pase tipográfico (29 nov): fuera lo que delata un sitio generado.
+  El crema (#f1efea) con serif era el default de cualquier página hecha por un modelo,
+  y el casi-negro teñido (#0f1218) también. El cielo es negro de verdad; la pantalla
+  es papel fotográfico de blanco neutro-frío, y el bisel toma el plástico hielo del
+  iMac que trajo el Bondi.
 */
 :root {
   /* Color */
-  --cielo: #0f1218;
-  --marco: #e6e4de;       /* el bisel de la ventana */
-  --pantalla: #f1efea;    /* donde se lee */
+  --cielo: #000000;
+  --marco: #dde3e4;       /* el bisel: plástico hielo */
+  --pantalla: #f2f4f3;    /* donde se lee: papel fotográfico */
   --tinta: #1b1d21;
-  --tenue: #5c5f66;       /* metadatos sobre claro */
+  --tenue: #565b62;       /* metadatos sobre claro */
   --acento: #0095b6;      /* Bondi. Solo sobre el cielo o como relleno, nunca texto sobre claro */
   --acento-texto: #006a80;/* acento para texto y links sobre claro */
   --polvo: #9aa0a8;       /* texto secundario sobre el cielo */
@@ -29,9 +36,13 @@
   /* Tipografía */
   --mono: 'Space Mono', ui-monospace, monospace;
   --serif: 'Newsreader Variable', Georgia, serif;
-  --texto: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);
-  --interlinea: 1.62;
-  --meta: 0.8125rem;
+  /* Escala clásica (Bringhurst: 14 · 18 · 21 · 24 · 36 · 48 · 60 px), no múltiplos al azar.
+     El mono queda solo donde es literal: el contador de la cámara y el número del cuadro. */
+  --meta: 0.875rem;                                    /* 14 */
+  --texto: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem); /* 18 → 21 */
+  --subtitulo: 1.5rem;                                 /* 24 */
+  --titulo: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);   /* 36 → 60 */
+  --interlinea: 1.6;
 
   /* Espacio */
   --e1: 0.25rem;

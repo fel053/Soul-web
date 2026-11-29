@@ -23,10 +23,9 @@
   align-items: center;
   gap: var(--e2);
   padding: 0.55em 1.15em;
-  font-family: var(--mono);
-  font-size: var(--meta);
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 600;
   color: var(--pantalla);
   background: transparent;
   border: 2px solid transparent;
@@ -104,8 +103,8 @@
   align-items: center;
   gap: 0.6em;
   padding: 0.55em 1.05em;
-  font-family: var(--mono);
-  font-size: var(--meta);
+  font-family: var(--serif);
+  font-size: 1rem;
   color: var(--tinta);
   background: transparent;
   border: var(--borde);

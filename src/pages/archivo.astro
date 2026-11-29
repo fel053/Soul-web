@@ -6,14 +6,14 @@ import { postsOrdenados } from '../lib/posts';
 const posts = await postsOrdenados();
 ---
 
-<Base titulo="Archivo · SOUL" contador="contactos">
-  <Ventana etiqueta="hoja de contactos">
-    <h1 class="titulo">archivo</h1>
+<Base titulo="Archivo de SOUL" contador="contactos">
+  <Ventana>
+    <h1 class="titulo">Archivo</h1>
     <ol class="hoja">
       {posts.map((p) => (
         <li class="cuadro">
           <a href={`/posts/${p.id}/`}>
-            <span class="num" transition:name={`negativo-${String(p.data.number).padStart(3, '0')}`}>#{String(p.data.number).padStart(3, '0')}</span>
+            <span class="num" transition:name={`negativo-${String(p.data.number).padStart(3, '0')}`}>{String(p.data.number).padStart(3, '0')}</span>
             <span class="nombre">{p.data.title}</span>
             <time class="fecha" datetime={p.data.date.toISOString().slice(0, 10)}>
               {p.data.date.toLocaleDateString('es-CL', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}
@@ -27,8 +27,11 @@ const posts = await postsOrdenados();
 
 <style>
   .titulo {
-    font-size: 1rem;
-    margin: 0 0 var(--e4);
+    font-weight: 330;
+    font-size: var(--titulo);
+    line-height: 1.04;
+    letter-spacing: -0.015em;
+    margin: 0 0 var(--e5);
   }
   .hoja {
     list-style: none;
@@ -92,12 +95,14 @@ const posts = await postsOrdenados();
   }
   .num {
     align-self: flex-start;
+    font-family: var(--mono);
     font-size: var(--meta);
     color: var(--acento-texto);
   }
   .nombre {
-    font-weight: 700;
-    line-height: 1.25;
+    font-size: 1.3125rem;
+    font-weight: 450;
+    line-height: 1.2;
   }
   .fecha {
     margin-top: auto;

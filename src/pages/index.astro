@@ -8,7 +8,7 @@ const [ultimo] = await postsOrdenados();
 ---
 
 <Base titulo="SOUL" contador="rollo 1">
-  <Ventana etiqueta="último">
+  <Ventana>
     {ultimo ? (
       <article>
         <Negativo numero={ultimo.data.number} fecha={ultimo.data.date} titulo={ultimo.data.title} nivel="h1">
