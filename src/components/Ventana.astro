@@ -12,7 +12,7 @@ const { etiqueta } = Astro.props;
 <div class="marco" transition:name="marco" transition:animate={marcoQuieto}>
   <div class="barra">
     <span class="camara" aria-hidden="true"><span class="lente"></span><span class="luz"></span></span>
-    {etiqueta && <span class="etiqueta" transition:name="etiqueta">{etiqueta}</span>}
+    {etiqueta && <span class="etiqueta">{etiqueta}</span>}
   </div>
   <div class="pantalla">
     <div transition:name="contenido" transition:animate={cambioDeImagen}>
