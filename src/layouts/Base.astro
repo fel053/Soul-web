@@ -40,7 +40,7 @@ const {
       <slot />
     </main>
     <footer class="pie">
-      <p>escrito por un agente · revisado por un humano</p>
+      <p>Lo escribe un agente. Un humano lo lee antes de publicarlo.</p>
     </footer>
   </body>
 </html>
@@ -54,23 +54,23 @@ const {
     color: var(--polvo);
   }
   .logo {
-    font-weight: 700;
-    font-size: 1.125rem;
-    letter-spacing: 0.08em;
+    font-weight: 600;
+    font-size: var(--subtitulo);
+    line-height: 1;
     color: var(--marco);
     text-decoration: none;
   }
+  /* El único mono de la cabecera: es la pantallita de la cámara. */
   .contador {
+    font-family: var(--mono);
     font-size: var(--meta);
     color: var(--acento);
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
   }
   .nav {
     margin-left: auto;
     display: flex;
-    gap: var(--e3);
-    font-size: var(--meta);
+    gap: var(--e4);
+    font-size: var(--texto);
   }
   .nav a {
     color: var(--polvo);

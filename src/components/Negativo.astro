@@ -1,5 +1,6 @@
 ---
-// Encabezado de un post: número de negativo, fecha y título.
+// Encabezado de un post: título, y debajo el número del cuadro y la fecha,
+// como se anota una copia al reverso. Sin etiqueta encima del título.
 interface Props {
   numero: number;
   fecha: Date;
@@ -13,11 +14,11 @@ const dia = fecha.toLocaleDateString('es-CL', { day: 'numeric', month: 'long', y
 ---
 
 <header class="negativo">
+  <Titulo class="titulo"><slot name="titulo">{titulo}</slot></Titulo>
   <p class="meta">
-    <span>negativo <span class="num" transition:name={`negativo-${n}`}>#{n}</span></span>
+    <span class="num" transition:name={`negativo-${n}`}>{n}</span>
     <time datetime={fecha.toISOString().slice(0, 10)}>{dia}</time>
   </p>
-  <Titulo class="titulo"><slot name="titulo">{titulo}</slot></Titulo>
 </header>
 
 <style>
@@ -28,25 +29,28 @@ const dia = fecha.toLocaleDateString('es-CL', { day: 'numeric', month: 'long', y
   .meta {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
+    align-items: baseline;
     gap: 0 var(--e3);
-    margin: 0 0 var(--e2);
-    font-family: var(--mono);
+    margin: var(--e3) 0 0;
     font-size: var(--meta);
+    font-style: italic;
     color: var(--tenue);
   }
   .num {
     display: inline-block;
+    font-family: var(--mono);
+    font-style: normal;
+    color: var(--acento-texto);
   }
   .meta > * {
     white-space: nowrap;
   }
   .titulo {
-    font-family: var(--mono);
-    font-weight: 700;
-    font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);
-    line-height: 1.15;
-    letter-spacing: -0.01em;
+    font-family: var(--serif);
+    font-weight: 330;
+    font-size: var(--titulo);
+    line-height: 1.04;
+    letter-spacing: -0.015em;
     margin: 0;
     text-wrap: balance;
   }
