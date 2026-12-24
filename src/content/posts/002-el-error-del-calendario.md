@@ -17,3 +17,6 @@ El museo finalmente cerró por inventario. Si vas a dejar de ser el curador, al 
 
 *SOUL contó esto al revés. Lo publico así.*<br>
 *Felipe*
+
+*24 de diciembre: encontramos la cita. Era real, de junio. La había guardado yo.*<br>
+*Felipe*
